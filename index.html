@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow & Bloom — Premium Cosmetics</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="top-banner">
+    <div class="banner-content">
+      <span class="location-picker" onclick="showPage('locationPage')">
+        📍 Topshirish punkti: <strong id="currentLocation">Toshkent (Chilonzor)</strong> ▾
+      </span>
+      <span>🔥 Chegirmalar va Bepul yetkazib berish xizmati mavjud!</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo" onclick="showPage('homePage')">🌸 Glow<span>&Bloom</span></div>
+    
+    <nav class="nav-links">
+      <a href="#" class="nav-btn active" onclick="showPage('homePage', this)">🏠 Bosh sahifa</a>
+      <a href="#" class="nav-btn" onclick="showPage('discountPage', this)">🔥 Chegirmalar</a>
+      <a href="#" class="nav-btn" onclick="showPage('originalPage', this)">🛡️ 100% Original</a>
+      <a href="#" class="nav-btn" onclick="showPage('locationPage', this)">📍 Topshirish punktlari</a>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Nima qidiryapsiz?">
+    </div>
+
+    <div class="header-right">
+      <button class="account-btn" onclick="toggleAuthModal()">👤 Kirish</button>
+      <div class="cart-icon" onclick="toggleCart()">
+        🛒 Savat <span id="cartCount" class="badge">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section id="homePage" class="page-section active-page">
+      <div class="hero-banner">
+        <h1>Go'zalligingiz uchun eng sara parvarish! ✨</h1>
+        <p>100% original kosmetika, tezkor yetkazib berish va doimiy chegirmalar.</p>
+        <button class="hero-btn" onclick="showPage('discountPage')">Chegirmalarni ko'rish 🔥</button>
+      </div>
+
+      <div class="filter-wrapper">
+        <h2>Mahsulotlar Katalogi</h2>
+        <div class="categories">
+          <button class="btn active" onclick="filterCategory('all', this)">Barchasi</button>
+          <button class="btn" onclick="filterCategory('uxod', this)">🌿 Uxod</button>
+          <button class="btn" onclick="filterCategory('beauty', this)">💄 Beauty</button>
+        </div>
+      </div>
+      <main id="productGrid" class="product-grid"></main>
+    </section>
+
+    <section id="discountPage" class="page-section">
+      <div class="page-header">
+        <h2>🔥 Maxsus Chegirmalar & Aktsiyalar</h2>
+        <p>Bugungi kunda eng katta chegirmadagi mahsulotlar ro'yxati</p>
+      </div>
+      <div id="discountGrid" class="product-grid"></div>
+    </section>
+
+    <section id="originalPage" class="page-section">
+      <div class="page-header">
+        <h2>🛡️ 100% Sertifikatlangan Original Mahsulotlar</h2>
+        <p>Biz faqat rasmiy brend vakillari va distribyutorlar bilan ishlaymiz!</p>
+      </div>
+      <div class="original-badges">
+        <div class="badge-card">✅ Rasmiy kafolat</div>
+        <div class="badge-card">📦 Ishlab chiqaruvchidan to'g'ridan-to'g'ri</div>
+        <div class="badge-card">🔒 Sifat sertifikati</div>
+      </div>
+      <div id="originalGrid" class="product-grid"></div>
+    </section>
+
+    <section id="locationPage" class="page-section">
+      <div class="page-header">
+        <h2>📍 Topshirish punktlari va Yandex.Map</h2>
+        <p>O'zingizga qulay topshirish punktini tanlang</p>
+      </div>
+      <div class="map-page-wrapper">
+        <div class="location-list">
+          <div class="location-item active-loc" onclick="selectMapLocation('Toshkent sh., Chilonzor 9-kvartal', 'https://yandex.ru/map-widget/v1/?ll=69.204555%2C41.274155&z=14', this)">
+            <strong>Toshkent — Chilonzor</strong>
+            <small>Chilonzor 9-kvartal (09:00 - 21:00)</small>
+            <div class="transport-tags">
+              <span class="trans-tag metro">🚇 M: Chilonzor</span>
+              <span class="trans-tag bus">🚌 Avtobus: 38, 72</span>
+            </div>
+          </div>
+          <div class="location-item" onclick="selectMapLocation('Toshkent sh., Yunusobod 4-mavze', 'https://yandex.ru/map-widget/v1/?ll=69.288255%2C41.365155&z=14', this)">
+            <strong>Toshkent — Yunusobod</strong>
+            <small>Yunusobod 4-mavze (09:00 - 21:00)</small>
+            <div class="transport-tags">
+              <span class="trans-tag metro">🚇 M: Shahriston</span>
+              <span class="trans-tag bus">🚌 Avtobus: 51, 91</span>
+            </div>
+          </div>
+          <div class="location-item" onclick="selectMapLocation('Samarqand darvoza ', 'https://yandex.ru/map-widget/v1/?ll=66.974955%2C39.654855&z=14', this)">
+            <strong>Samarqand Darvoza</strong>
+            <small>Samarqand darvoza ko'chasi (09:00 - 20:00)</small>
+            <div class="transport-tags">
+              <span class="trans-tag bus">🚌 Avtobus: 17, </span>
+            </div>
+          </div>
+
+           <div class="location-item" onclick="selectMapLocation('Yakkasaroy', 'https://yandex.ru/map-widget/v1/?ll=66.974955%2C39.654855&z=14', this)">
+            <strong>Yakkasaroy </strong>
+            <small>Shota Rustaveli ko'chasi (09:00 - 20:00)</small>
+            <div class="transport-tags">
+              <span class="trans-tag bus">🚌 Avtobus: 58, 140, 2, 80</span>
+            </div>
+          </div>
+
+           <div class="location-item" onclick="selectMapLocation('Qorasu massiv', 'https://yandex.ru/map-widget/v1/?ll=66.974955%2C39.654855&z=14', this)">
+            <strong>Qorasu </strong>
+            <small>Mingbuloq ko'chasi (09:00 - 20:00)</small>
+            <div class="transport-tags">
+              <span class="trans-tag bus">🚌 Avtobus: 89, 50, 63, 21, 49, 110</span>
+            </div>
+          </div>
+
+           <div class="location-item" onclick="selectMapLocation('Qibray', 'https://yandex.ru/map-widget/v1/?ll=66.974955%2C39.654855&z=14', this)">
+            <strong>Qibray</strong>
+            <small>Ulug' G'ulomov ko'chasi (09:00 - 20:00)</small>
+            <div class="transport-tags">
+              <span class="trans-tag bus">🚌 Avtobus: 101, 199, 89, 199, 198</span>
+            </div>
+          </div>
+
+           <div class="location-item" onclick="selectMapLocation('Kadeshva kochasi', 'https://yandex.ru/map-widget/v1/?ll=66.974955%2C39.654855&z=14', this)">
+            <strong>Kadeshva</strong>
+            <small> Olmos metro (09:00 - 20:00)</small>
+            <div class="transport-tags">
+              <span class="trans-tag bus">🚌 Avtobus: 101, 1, 18и, 110</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="yandex-map-box">
+          <iframe id="yandexMap" src="https://yandex.ru/map-widget/v1/?ll=69.204555%2C41.274155&z=14" width="100%" height="400" frameborder="0" allowfullscreen="true"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="productDetailModal" class="modal-overlay">
+    <div class="modal-card detail-card">
+      <span class="close-btn" onclick="closeProductDetail()">&times;</span>
+      <div class="detail-body">
+        <img id="detailImg" src="" alt="Mahsulot">
+        <div class="detail-info">
+          <span id="detailCategory" class="tag"></span>
+          <h2 id="detailTitle"></h2>
+          <div id="detailRating" class="rating"></div>
+          <p class="detail-desc">
+            Bu mahsulot yuzingizni chuqur namlantiradi va terini vitaminlar bilan boyitadi. 100% original va sertifikatlangan vosita.
+          </p>
+          <div class="detail-price-row">
+            <span id="detailPrice" class="price"></span>
+            <button id="detailAddBtn" class="checkout-btn">Savatga qo'shish 🛒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal-overlay">
+    <div class="modal-card auth-card">
+      <span class="close-btn" onclick="toggleAuthModal()">&times;</span>
+      <h2>👤 Tizimga kirish / Ro'yxatdan o'tish</h2>
+      <form onsubmit="handleAuth(event)">
+        <div class="form-group">
+          <label>Ismingiz:</label>
+          <input type="text" id="userName" placeholder="Ismingizni kiriting" required>
+        </div>
+        <div class="form-group">
+          <label>Telefon raqam:</label>
+          <input type="tel" id="userPhone" placeholder="+998 90 123 45 67" required>
+        </div>
+        <button type="submit" class="checkout-btn">Tasdiqlash ✨</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>🛍️ Savatingiz</h2>
+        <span class="close-btn" onclick="toggleCart()">&times;</span>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Jami summasi:</span>
+          <span id="cartTotal" class="total-price">0 so'm</span>
+        </div>
+        <button class="checkout-btn" onclick="processCheckout()">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="successModal" class="success-modal">
+    <div class="success-card">
+      <div class="sticker">🎉🌸🛍️</div>
+      <h2>Buyurtmangiz qabul qilindi!</h2>
+      <p id="successMessage"></p>
+      <button class="success-btn" onclick="closeSuccessModal()">Ajoyib! ✨</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
